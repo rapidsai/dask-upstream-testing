@@ -102,8 +102,8 @@ fi
 if $run_cuml; then
 
   echo "[testing cuml]"
-  pytest -ra --timeout=120 --quick_run packages/cuml/python/cuml/tests/dask
-  pytest -ra --timeout=120 --quick_run packages/cuml/python/cuml/tests/dask --run_ucx
+  pytest -ra --timeout=120 packages/cuml/python/cuml/dask_tests
+  pytest -ra --timeout=120 packages/cuml/python/cuml/dask_tests --run_ucx
 
   if [[ $? -ne 0 ]]; then
     exit_code=1
